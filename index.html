@@ -992,18 +992,13 @@ html.boot-on, html.boot-on body { overflow: hidden; }
 }
 </style>
 <script>
-/* boot gate：同一会话只播一次；带 #hash 直达时不播 */
+/* 实际进入后，同一会话不再显示欢迎页；锚点链接直接进入内容。 */
 (function () {
+  if (location.hash && location.hash.length > 1) return;
   try {
-    if (location.hash && location.hash.length > 1) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var k = 'hb_boot_session_v1';
-    if (!window.sessionStorage || !sessionStorage.getItem(k)) {
-      document.documentElement.classList.add('boot-on');
-      setTimeout(function () { document.documentElement.classList.remove('boot-on'); }, 1600);
-      if (window.sessionStorage) sessionStorage.setItem(k, '1');
-    }
+    if (sessionStorage.getItem('hb_boot_entered_v1')) return;
   } catch (e) {}
+  document.documentElement.classList.add('boot-on');
 })();
 </script>
 </head>
@@ -1569,6 +1564,25 @@ html.boot-on, html.boot-on body { overflow: hidden; }
 
   ['articles','notes','videos','resources','weeklies'].forEach(render);
 
+  if (document.documentElement.classList.contains('boot-on')) {
+    const images = Array.from(document.querySelectorAll('main img'));
+    const posters = Array.from(document.querySelectorAll('video[data-poster]'));
+    const sources = [...new Set([
+      ...images.map(image => image.getAttribute('src')),
+      ...posters.map(video => video.dataset.poster),
+    ].filter(Boolean))];
+    let cursor = 0;
+    function preloadNext() {
+      if (!document.documentElement.classList.contains('boot-on') || cursor >= sources.length) return;
+      const image = new Image();
+      image.decoding = 'async';
+      image.fetchPriority = 'low';
+      image.onload = image.onerror = preloadNext;
+      image.src = sources[cursor++];
+    }
+    for (let i = 0; i < 3; i++) preloadNext();
+  }
+
   // ---- Search / filter ----
   const searchInput = document.getElementById('blogSearch');
   const searchReadout = document.getElementById('searchReadout');
@@ -1751,7 +1765,6 @@ html.boot-on, html.boot-on body { overflow: hidden; }
       if (stopped) return;
       status.classList.add('on', 'wait');
       skip.classList.add('on', 'cta');
-      later(exit, 200);
     }
 
     function act() {
@@ -1763,6 +1776,7 @@ html.boot-on, html.boot-on body { overflow: hidden; }
       exiting = true;
       stopped = true;
       clearAll();
+      try { sessionStorage.setItem('hb_boot_entered_v1', '1'); } catch (e) {}
       boot.classList.add('is-out');
       window.removeEventListener('pointerdown', act);
       window.removeEventListener('keydown', act);
@@ -1772,8 +1786,6 @@ html.boot-on, html.boot-on body { overflow: hidden; }
         if (boot.parentNode) boot.parentNode.removeChild(boot);
       }, 200);
     }
-
-    later(exit, 1200);
 
     /* 点击 / 按键 / 触摸 —— 滚轮不参与，避免误触 */
     window.addEventListener('pointerdown', act);
