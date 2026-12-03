@@ -165,7 +165,7 @@ body::before {
 .rail .status b { color: var(--ink); font-weight: 500; letter-spacing: .04em; }
 
 .rail nav.anchors {
-  margin-top: 8px;
+  margin-top: 28px;
   display: flex; flex-direction: column; gap: 6px;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -185,7 +185,7 @@ body::before {
 .rail nav.anchors a span { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
 
 .rail .rail-search {
-  margin-top: 0;
+  margin-top: 12px;
 }
 .rail .blog-search {
   width: 100%;
@@ -647,8 +647,9 @@ footer.foot a:hover { color: var(--spot); border-bottom-color: var(--spot); }
 @media (min-width: 961px) and (max-height: 760px) {
   .rail { padding-top: 20px; padding-bottom: 16px; gap: 8px; }
   .rail .channels a { padding: 6px 0; }
-  .rail nav.anchors { margin-top: 0; gap: 2px; }
+  .rail nav.anchors { margin-top: 8px; gap: 2px; }
   .rail nav.anchors a { padding: 4px 0; }
+  .rail .rail-search { margin-top: 8px; }
 }
 
 /* ========== Mobile ========== */
@@ -662,6 +663,8 @@ footer.foot a:hover { color: var(--spot); border-bottom-color: var(--spot); }
     gap: var(--space-md);
   }
   .rail .channels { margin-top: var(--space-md); }
+  .rail nav.anchors { margin-top: 32px; }
+  .rail .rail-search { margin-top: 16px; }
   main.main { padding: var(--space-xl) var(--space-lg); }
   .now { grid-template-columns: minmax(0, 1fr); }
   .articles a.row { grid-template-columns: 76px minmax(0, 1fr); }
