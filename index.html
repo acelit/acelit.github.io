@@ -94,7 +94,8 @@ body::before {
 
 /* ========== Rail ========== */
 .rail {
-  padding: var(--space-2xl) var(--space-xl) var(--space-xl);
+  box-sizing: border-box;
+  padding: 32px var(--space-xl) 24px;
   border-right: 1px solid var(--rule);
   position: sticky;
   top: 0;
@@ -103,7 +104,7 @@ body::before {
   height: 100vh;
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: 12px;
 }
 .rail .mark {
   display: flex;
@@ -164,7 +165,7 @@ body::before {
 .rail .status b { color: var(--ink); font-weight: 500; letter-spacing: .04em; }
 
 .rail nav.anchors {
-  margin-top: 50px;
+  margin-top: 8px;
   display: flex; flex-direction: column; gap: 6px;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -184,7 +185,7 @@ body::before {
 .rail nav.anchors a span { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
 
 .rail .rail-search {
-  margin-top: 50px;
+  margin-top: 0;
 }
 .rail .blog-search {
   width: 100%;
@@ -642,6 +643,13 @@ footer.foot {
 }
 footer.foot a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent-deep); }
 footer.foot a:hover { color: var(--spot); border-bottom-color: var(--spot); }
+
+@media (min-width: 961px) and (max-height: 760px) {
+  .rail { padding-top: 20px; padding-bottom: 16px; gap: 8px; }
+  .rail .channels a { padding: 6px 0; }
+  .rail nav.anchors { margin-top: 0; gap: 2px; }
+  .rail nav.anchors a { padding: 4px 0; }
+}
 
 /* ========== Mobile ========== */
 @media (max-width: 960px) {
